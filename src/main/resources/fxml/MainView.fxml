@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.musicai.studio.controller.OMP_MPO_MainController"
+            styleClass="root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
+            <ImageView fitWidth="28" fitHeight="28" preserveRatio="true" smooth="true">
+                <image><Image url="@../icons/musicai-64.png"/></image>
+            </ImageView>
+            <Label text="MUSICAI STUDIO" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #111111;"/>
+            <Label fx:id="OMP_MPO_projectTitleLabel" text="Sin proyecto activo" styleClass="label-secondary"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="OMP_MPO_btnNewProject" text="Nuevo" onAction="#OMP_MPO_onNewProject" styleClass="btn-secondary"/>
+            <Button fx:id="OMP_MPO_btnOpenProject" text="Abrir" onAction="#OMP_MPO_onOpenProject" styleClass="btn-secondary"/>
+            <Button fx:id="OMP_MPO_btnSaveProject" text="Guardar" onAction="#OMP_MPO_onSaveProject" styleClass="btn-secondary"/>
+            <Button fx:id="OMP_MPO_btnImportAudio" text="Importar Audio" onAction="#OMP_MPO_onImportAudio" styleClass="btn-primary"/>
+            <MenuButton fx:id="OMP_MPO_btnExportMenu" text="Exportar" styleClass="btn-accent">
+                <items>
+                    <MenuItem text="Exportar MIDI (.mid)" onAction="#OMP_MPO_onExportMidi"/>
+                    <MenuItem text="Exportar MusicXML (.musicxml)" onAction="#OMP_MPO_onExportMusicXml"/>
+                    <MenuItem text="Exportar Partitura PDF (.pdf)" onAction="#OMP_MPO_onExportPdf"/>
+                    <MenuItem text="Exportar Datos CSV (.csv)" onAction="#OMP_MPO_onExportCsv"/>
+                    <MenuItem text="Exportar Audio WAV (.wav)" onAction="#OMP_MPO_onExportWav"/>
+                </items>
+            </MenuButton>
+            <Separator orientation="VERTICAL"/>
+            <Button fx:id="OMP_MPO_btnUndo" text="↶ Deshacer" onAction="#OMP_MPO_onUndo" styleClass="btn-secondary"/>
+            <Button fx:id="OMP_MPO_btnRedo" text="↷ Rehacer" onAction="#OMP_MPO_onRedo" styleClass="btn-secondary"/>
+            <Label fx:id="OMP_MPO_offlineBadge" text="● 100% OFFLINE" styleClass="badge-offline"/>
+            <Button text="—" onAction="#OMP_MPO_onMinimizeWindow" styleClass="btn-window"
+                    accessibleText="Minimizar ventana" mnemonicParsing="false"/>
+            <Button fx:id="OMP_MPO_fullScreenButton" text="⛶ Pantalla completa" onAction="#OMP_MPO_onToggleFullScreen"
+                    styleClass="btn-window" accessibleText="Alternar pantalla completa" mnemonicParsing="false"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="8" prefWidth="230" styleClass="sidebar">
+            <VBox spacing="2" style="-fx-padding: 4 8 14 8;">
+                <Label text="ESTUDIO MUSICAL IA" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #111111;"/>
+                <Label text="Transcripción Local" style="-fx-font-size: 12px; -fx-text-fill: #555555;"/>
+            </VBox>
+
+            <Button fx:id="OMP_MPO_navDashboard" text="  Dashboard" maxWidth="Infinity" onAction="#OMP_MPO_showDashboard" styleClass="nav-button, nav-button-active"/>
+            <Button fx:id="OMP_MPO_navAnalysis" text="  Análisis Musical" maxWidth="Infinity" onAction="#OMP_MPO_showAnalysis" styleClass="nav-button"/>
+            <Button fx:id="OMP_MPO_navPiano" text="  Piano y Piano Roll" maxWidth="Infinity" onAction="#OMP_MPO_showPiano" styleClass="nav-button"/>
+            <Button fx:id="OMP_MPO_navGuitar" text="  Guitarra y Tablatura" maxWidth="Infinity" onAction="#OMP_MPO_showGuitar" styleClass="nav-button"/>
+            <Button fx:id="OMP_MPO_navSheet" text="  Partituras" maxWidth="Infinity" onAction="#OMP_MPO_showSheet" styleClass="nav-button"/>
+            <Button fx:id="OMP_MPO_navSettings" text="  Modelos y Ajustes" maxWidth="Infinity" onAction="#OMP_MPO_showSettings" styleClass="nav-button"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox spacing="6" styleClass="panel-secondary">
+                <Label text="Motor de Análisis" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #555555;"/>
+                <Label fx:id="OMP_MPO_sidebarModelStatus" text="Verificando modelos..." wrapText="true" style="-fx-font-size: 12px;"/>
+                <Label fx:id="OMP_MPO_sidebarFfmpegStatus" text="FFmpeg: Verificando..." style="-fx-font-size: 11px; -fx-text-fill: #555555;"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="OMP_MPO_contentHost" style="-fx-padding: 16;"/>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="statusbar">
+            <Label fx:id="OMP_MPO_statusLabel" text="Listo. Operación 100% local sin conexión externa." styleClass="label-secondary"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <ProgressBar fx:id="OMP_MPO_globalProgress" progress="0" prefWidth="160" visible="false"/>
+            <Label text="Atajos: Ctrl+N Nuevo | Ctrl+O Abrir | Ctrl+S Guardar | Ctrl+Z/Y Deshacer/Rehacer" styleClass="label-secondary"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

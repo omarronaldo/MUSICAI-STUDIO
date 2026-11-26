@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.musicai.studio.controller.OMP_MPO_SettingsController"
+            fitToWidth="true">
+
+    <VBox spacing="16" style="-fx-padding: 4;">
+        <VBox spacing="10" styleClass="panel-primary">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Registro de Modelos IA Locales (Verificación Offline SHA-256)" styleClass="label-section"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Revalidar Modelos" onAction="#OMP_MPO_onRevalidateModels" styleClass="btn-primary"/>
+                <Button text="Instalar Paquete Local..." onAction="#OMP_MPO_onInstallLocalModel" styleClass="btn-secondary"/>
+            </HBox>
+            <TableView fx:id="OMP_MPO_modelRegistryTable" prefHeight="220">
+                <columns>
+                    <TableColumn fx:id="OMP_MPO_colId" text="ID" prefWidth="130"/>
+                    <TableColumn fx:id="OMP_MPO_colName" text="Nombre" prefWidth="180"/>
+                    <TableColumn fx:id="OMP_MPO_colVersion" text="Versión" prefWidth="80"/>
+                    <TableColumn fx:id="OMP_MPO_colSize" text="Tamaño" prefWidth="100"/>
+                    <TableColumn fx:id="OMP_MPO_colSha" text="SHA-256" prefWidth="200"/>
+                    <TableColumn fx:id="OMP_MPO_colStatus" text="Estado" prefWidth="120"/>
+                    <TableColumn fx:id="OMP_MPO_colSignature" text="Firmas ONNX" prefWidth="240"/>
+                </columns>
+            </TableView>
+            <TextArea fx:id="OMP_MPO_modelInstructionsArea" editable="false" prefRowCount="4" wrapText="true"/>
+        </VBox>
+
+        <HBox spacing="16">
+            <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="panel-primary">
+                <Label text="Parámetros DSP y Análisis" styleClass="label-section"/>
+                <GridPane hgap="12" vgap="10">
+                    <Label text="Frecuencia de muestreo de análisis:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="OMP_MPO_sampleRateCombo" prefWidth="180" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Tamaño de ventana FFT:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="OMP_MPO_fftSizeCombo" prefWidth="180" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Umbral de confianza de notas:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Slider fx:id="OMP_MPO_confidenceSlider" min="0.1" max="0.9" value="0.35" prefWidth="180" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Normalización de audio automática:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <CheckBox fx:id="OMP_MPO_normalizeAudioCheck" selected="true" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Afinación de referencia (A4):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <Label text="440.0 Hz (Estándar)" styleClass="label-accent" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                </GridPane>
+                <Button text="Guardar Configuración" onAction="#OMP_MPO_onSaveSettings" styleClass="btn-accent"/>
+            </VBox>
+
+            <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="panel-primary">
+                <Label text="Base de Datos y Copias de Seguridad" styleClass="label-section"/>
+                <Label fx:id="OMP_MPO_dbPathLabel" text="SQLite: data/database/musicai.db" styleClass="label-secondary"/>
+                <Label fx:id="OMP_MPO_ffmpegPathLabel" text="FFmpeg: native/ffmpeg/ffmpeg.exe" styleClass="label-secondary"/>
+                <HBox spacing="10">
+                    <Button text="Crear Copia de Seguridad SQLite" onAction="#OMP_MPO_onBackupDatabase" styleClass="btn-secondary"/>
+                    <Button text="Abrir Carpeta de Exportaciones" onAction="#OMP_MPO_onOpenExportsFolder" styleClass="btn-secondary"/>
+                </HBox>
+                <Label fx:id="OMP_MPO_settingsFeedbackLabel" text="" styleClass="label-accent"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

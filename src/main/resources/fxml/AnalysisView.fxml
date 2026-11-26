@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.musicai.studio.controller.OMP_MPO_AnalysisController"
+      spacing="12"
+      stylesheets="@../css/analysis.css">
+
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="panel-primary">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label fx:id="OMP_MPO_fileNameLabel" text="Ningún archivo cargado" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Label fx:id="OMP_MPO_fileMetadataLabel" text="Importa un archivo WAV, MP3, FLAC, OGG, AIFF o M4A para analizarlo." styleClass="label-secondary"/>
+        </VBox>
+
+        <ComboBox fx:id="OMP_MPO_trackSelectorCombo" prefWidth="180" promptText="Pista activa"/>
+        <Button fx:id="OMP_MPO_btnSeparateStems" text="Separar Pistas (IA)" onAction="#OMP_MPO_onSeparateStems" styleClass="btn-secondary"/>
+        <Button fx:id="OMP_MPO_btnAnalyze" text="▶ Analizar Audio" onAction="#OMP_MPO_onAnalyzeAudio" styleClass="btn-primary"/>
+        <Button fx:id="OMP_MPO_btnCancelAnalysis" text="Cancelar" onAction="#OMP_MPO_onCancelAnalysis" disable="true" styleClass="btn-danger"/>
+    </HBox>
+
+    <HBox fx:id="OMP_MPO_progressContainer" alignment="CENTER_LEFT" spacing="12" styleClass="panel-secondary">
+        <ProgressBar fx:id="OMP_MPO_analysisProgressBar" progress="0" prefWidth="360" HBox.hgrow="ALWAYS"/>
+        <Label fx:id="OMP_MPO_analysisStageLabel" text="En espera" styleClass="label-secondary"/>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="transport-bar">
+        <Button fx:id="OMP_MPO_btnPlay" text="▶ Play" onAction="#OMP_MPO_onPlay" styleClass="btn-accent"/>
+        <Button fx:id="OMP_MPO_btnPause" text="⏸ Pausa" onAction="#OMP_MPO_onPause" styleClass="btn-secondary"/>
+        <Button fx:id="OMP_MPO_btnStop" text="⏹ Stop" onAction="#OMP_MPO_onStop" styleClass="btn-secondary"/>
+        <Button fx:id="OMP_MPO_btnRewind" text="⏪ -5s" onAction="#OMP_MPO_onRewind" styleClass="btn-secondary"/>
+        <Button fx:id="OMP_MPO_btnForward" text="⏩ +5s" onAction="#OMP_MPO_onForward" styleClass="btn-secondary"/>
+
+        <Slider fx:id="OMP_MPO_seekSlider" HBox.hgrow="ALWAYS" min="0" max="100" value="0"/>
+        <Label fx:id="OMP_MPO_timeDisplayLabel" text="00:00 / 00:00" style="-fx-font-family: Consolas; -fx-font-weight: bold;"/>
+
+        <Label text="Vol" styleClass="label-secondary"/>
+        <Slider fx:id="OMP_MPO_volumeSlider" prefWidth="85" min="0" max="1.0" value="0.85"/>
+
+        <ComboBox fx:id="OMP_MPO_speedCombo" prefWidth="80"/>
+        <ToggleButton fx:id="OMP_MPO_btnLoop" text="Bucle" onAction="#OMP_MPO_onToggleLoop" styleClass="btn-secondary"/>
+        <Button text="A" onAction="#OMP_MPO_onMarkLoopStart" styleClass="btn-secondary"/>
+        <Button text="B" onAction="#OMP_MPO_onMarkLoopEnd" styleClass="btn-secondary"/>
+    </HBox>
+
+    <HBox spacing="10">
+        <VBox spacing="2" HBox.hgrow="ALWAYS" styleClass="metric-chip">
+            <Label text="TONALIDAD / ESCALA" styleClass="metric-chip-label"/>
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label fx:id="OMP_MPO_keyResultLabel" text="—" styleClass="metric-chip-value"/>
+                <ComboBox fx:id="OMP_MPO_keyOverrideCombo" prefWidth="125" promptText="Ajustar"/>
+            </HBox>
+        </VBox>
+        <VBox spacing="2" HBox.hgrow="ALWAYS" styleClass="metric-chip">
+            <Label text="TEMPO (BPM)" styleClass="metric-chip-label"/>
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label fx:id="OMP_MPO_bpmResultLabel" text="—" styleClass="metric-chip-value"/>
+                <Spinner fx:id="OMP_MPO_bpmSpinner" prefWidth="90" editable="true"/>
+            </HBox>
+        </VBox>
+        <VBox spacing="2" HBox.hgrow="ALWAYS" styleClass="metric-chip">
+            <Label text="NOTAS DETECTADAS" styleClass="metric-chip-label"/>
+            <Label fx:id="OMP_MPO_notesCountLabel" text="0" styleClass="metric-chip-value"/>
+        </VBox>
+        <VBox spacing="2" HBox.hgrow="ALWAYS" styleClass="metric-chip">
+            <Label text="ACORDES DETECTADOS" styleClass="metric-chip-label"/>
+            <Label fx:id="OMP_MPO_chordsCountLabel" text="0" styleClass="metric-chip-value"/>
+        </VBox>
+        <VBox spacing="2" HBox.hgrow="ALWAYS" styleClass="metric-chip">
+            <Label text="MOTOR USADO" styleClass="metric-chip-label"/>
+            <Label fx:id="OMP_MPO_engineUsedLabel" text="Híbrido IA + DSP" styleClass="label-accent"/>
+        </VBox>
+    </HBox>
+
+    <SplitPane orientation="VERTICAL" VBox.vgrow="ALWAYS" dividerPositions="0.48">
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Forma de Onda y Frecuencias">
+                <HBox spacing="10" style="-fx-padding: 8;">
+                    <StackPane HBox.hgrow="ALWAYS" styleClass="canvas-container">
+                        <Canvas fx:id="OMP_MPO_waveformCanvas" width="760" height="200"/>
+                    </StackPane>
+                    <StackPane prefWidth="340" styleClass="canvas-container">
+                        <Canvas fx:id="OMP_MPO_spectrumCanvas" width="340" height="200"/>
+                    </StackPane>
+                </HBox>
+            </Tab>
+            <Tab text="Espectrograma">
+                <StackPane styleClass="canvas-container" style="-fx-padding: 8;">
+                    <Canvas fx:id="OMP_MPO_spectrogramCanvas" width="1100" height="210"/>
+                </StackPane>
+            </Tab>
+        </TabPane>
+
+        <HBox spacing="12" style="-fx-padding: 6 0 0 0;">
+            <VBox spacing="8" HBox.hgrow="ALWAYS" styleClass="panel-primary">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Notas Musicales Identificadas" styleClass="label-section"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="+ Nota" onAction="#OMP_MPO_onAddNote" styleClass="btn-secondary"/>
+                    <Button text="Editar" onAction="#OMP_MPO_onEditSelectedNote" styleClass="btn-secondary"/>
+                    <Button text="Eliminar" onAction="#OMP_MPO_onDeleteSelectedNote" styleClass="btn-danger"/>
+                </HBox>
+                <TableView fx:id="OMP_MPO_notesTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="OMP_MPO_colNoteName" text="Nota" prefWidth="65"/>
+                        <TableColumn fx:id="OMP_MPO_colNoteOctave" text="Oct" prefWidth="48"/>
+                        <TableColumn fx:id="OMP_MPO_colNoteFreq" text="Frecuencia (Hz)" prefWidth="110"/>
+                        <TableColumn fx:id="OMP_MPO_colNoteStart" text="Inicio (s)" prefWidth="80"/>
+                        <TableColumn fx:id="OMP_MPO_colNoteEnd" text="Fin (s)" prefWidth="80"/>
+                        <TableColumn fx:id="OMP_MPO_colNoteDur" text="Dur (s)" prefWidth="75"/>
+                        <TableColumn fx:id="OMP_MPO_colNoteInt" text="Intensidad" prefWidth="85"/>
+                        <TableColumn fx:id="OMP_MPO_colNoteConf" text="Confianza" prefWidth="85"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="8" prefWidth="440" styleClass="panel-primary">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Acordes Identificados" styleClass="label-section"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Cambiar Acorde" onAction="#OMP_MPO_onEditSelectedChord" styleClass="btn-secondary"/>
+                </HBox>
+                <TableView fx:id="OMP_MPO_chordsTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="OMP_MPO_colChordName" text="Acorde" prefWidth="85"/>
+                        <TableColumn fx:id="OMP_MPO_colChordNotes" text="Notas" prefWidth="150"/>
+                        <TableColumn fx:id="OMP_MPO_colChordTime" text="Tiempo (s)" prefWidth="110"/>
+                        <TableColumn fx:id="OMP_MPO_colChordConf" text="Conf." prefWidth="65"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+    </SplitPane>
+</VBox>

@@ -1,0 +1,54 @@
+INFORME DE VERIFICACIÓN — DOCUMENTACIÓN DEL CÓDIGO FUENTE DE MUSICAI STUDIO
+Fecha de verificación: 2026-11-26
+Documento verificado: Documentacion_Codigo_Fuente_MUSICAI_STUDIO.docx (y su PDF, exportado del mismo archivo)
+Repositorio de referencia: D:\MUSICAI STUDIO
+
+1. Método
+- El código de la sección 6 y del Anexo A se leyó directamente de los archivos del proyecto al generar el documento; no se transcribió a mano.
+- Después de que Microsoft Word guardara el DOCX, se extrajeron del archivo las líneas de cada bloque de código (delimitado por los marcadores INICIO/FIN) y se compararon línea a línea con el archivo original (UTF-8, sin BOM, saltos LF).
+- Cada entrada del árbol de la figura 2 se reconstruyó como ruta y se comprobó su existencia en disco.
+- Todas las rutas de proyecto citadas en el texto se comprobaron en disco.
+- Las descripciones de clases, métodos, constantes y flujos (secciones 3, 5 y 8) se contrastaron con la lectura del código fuente.
+
+2. Resultado automático
+== Codigo fuente: comparacion con el repositorio ==
+IDENTICO    50 lineas  src/main/java/com/musicai/studio/Main.java
+IDENTICO    75 lineas  src/main/java/com/musicai/studio/application/MusicAiApplication.java
+IDENTICO   155 lineas  src/main/java/com/musicai/studio/application/StudioContext.java
+IDENTICO   162 lineas  src/main/java/com/musicai/studio/util/AppPaths.java
+IDENTICO   353 lineas  src/main/java/com/musicai/studio/controller/MainController.java
+IDENTICO   521 lineas  src/main/java/com/musicai/studio/controller/AnalysisController.java
+IDENTICO    73 lineas  src/main/java/com/musicai/studio/audio/AudioImporter.java
+IDENTICO   401 lineas  src/main/java/com/musicai/studio/audio/AudioDecoder.java
+IDENTICO   202 lineas  src/main/java/com/musicai/studio/audio/AudioProcessor.java
+IDENTICO   195 lineas  src/main/java/com/musicai/studio/analysis/PolyphonicAnalyzer.java
+IDENTICO    97 lineas  src/main/java/com/musicai/studio/analysis/TuningEstimator.java
+IDENTICO   123 lineas  src/main/java/com/musicai/studio/ai/ModelManager.java
+IDENTICO    84 lineas  src/main/java/com/musicai/studio/ai/ModelValidator.java
+IDENTICO    90 lineas  src/main/java/com/musicai/studio/ai/OnnxInferenceEngine.java
+IDENTICO   433 lineas  src/main/java/com/musicai/studio/ai/BasicPitchEngine.java
+IDENTICO   311 lineas  src/main/java/com/musicai/studio/controller/PianoController.java
+IDENTICO   532 lineas  src/main/java/com/musicai/studio/controller/GuitarController.java
+IDENTICO   189 lineas  src/main/java/com/musicai/studio/controller/SheetController.java
+IDENTICO   226 lineas  src/main/java/com/musicai/studio/database/DatabaseManager.java
+IDENTICO   485 lineas  src/main/java/com/musicai/studio/repository/ProjectRepository.java
+IDENTICO   186 lineas  src/main/java/com/musicai/studio/model/MusicalNote.java
+IDENTICO   217 lineas  pom.xml
+IDENTICO    86 lineas  src/main/resources/fxml/MainView.fxml
+IDENTICO    26 lineas  src/main/resources/logback.xml
+IDENTICO   130 lineas  scripts/build/build-installer.ps1
+== Arbol de directorios ==
+entradas comprobadas: 136 | inexistentes: ninguna
+== Rutas citadas en el texto ==
+rutas comprobadas: 58 | inexistentes: ['models/source-separation/htdemucs_fp16weights.onnx']
+fuentes: {'Roboto Medium', 'Roboto Mono'} | colores de texto: {'auto'} | sombreados: ninguno
+RESULTADO: FALLO
+
+3. Observaciones
+- La única ruta inexistente, models/source-separation/htdemucs_fp16weights.onnx, aparece dentro del código real de ModelManager.java. El documento indica expresamente que ese modelo no está incluido (apartado 3.3). No es un error del documento.
+- La fuente Roboto (texto general) se aplica mediante los estilos del documento; por eso no figura en la lista de fuentes de document.xml. Word confirmó el uso exclusivo de Roboto, Roboto Medium y Roboto Mono.
+- Todo el texto es negro (color automático) y no hay sombreados ni colores decorativos.
+- Los identificadores OMP-ID presentes en el código se reproducen tal como existen en los archivos.
+
+4. Datos no incluidos por falta de información
+- Portada: no se incluyeron autores, institución ni fecha porque no se proporcionaron.

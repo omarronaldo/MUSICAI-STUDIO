@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Debug MUSICAI STUDIO (Main)",
+      "request": "launch",
+      "mainClass": "com.musicai.studio.OMP_MPO_Main",
+      "projectName": "musicai-studio",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "vmArgs": "-Xmx4G -Dfile.encoding=UTF-8"
+    },
+    {
+      "type": "java",
+      "name": "Run MUSICAI STUDIO (Main)",
+      "request": "launch",
+      "mainClass": "com.musicai.studio.OMP_MPO_Main",
+      "projectName": "musicai-studio",
+      "cwd": "${workspaceFolder}",
+      "noDebug": true,
+      "console": "integratedTerminal",
+      "vmArgs": "-Xmx4G -Dfile.encoding=UTF-8"
+    }
+  ]
+}

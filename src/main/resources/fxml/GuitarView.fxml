@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.musicai.studio.controller.OMP_MPO_GuitarController"
+      spacing="12">
+
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="panel-primary">
+        <Label text="Guitarra y Tablatura" styleClass="label-section"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Afinación estándar: Mi · Si · Sol · Re · La · Mi" styleClass="label-secondary"/>
+        <Label text="Capo:" styleClass="label-secondary"/>
+        <Spinner fx:id="OMP_MPO_capoSpinner" prefWidth="90"/>
+        <Button text="▶ Reproducir Sincronizado" onAction="#OMP_MPO_onPlaySynchronized" styleClass="btn-accent"/>
+        <Button text="⏹ Detener" onAction="#OMP_MPO_onStop" styleClass="btn-secondary"/>
+    </HBox>
+
+    <HBox spacing="12">
+        <VBox spacing="6" prefWidth="310" styleClass="panel-primary">
+            <Label text="Acorde en reproducción" styleClass="label-section"/>
+            <Label fx:id="OMP_MPO_chordDiagramTitle" text="Acorde actual" styleClass="label-title" wrapText="true"/>
+            <Canvas fx:id="OMP_MPO_chordDiagramCanvas" width="280" height="250"/>
+            <Label fx:id="OMP_MPO_chordDiagramHint" text="El diagrama aparecerá sincronizado con la canción."
+                   styleClass="label-secondary" wrapText="true"/>
+        </VBox>
+        <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="panel-primary">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="Diapasón sincronizado" styleClass="label-section"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="OMP_MPO_guitarChordLabel" text="Acorde actual: —" styleClass="label-accent"/>
+                <Label fx:id="OMP_MPO_guitarPositionLabel" text="Esperando reproducción" styleClass="label-purple"/>
+            </HBox>
+            <ScrollPane fitToHeight="true" prefHeight="270" styleClass="canvas-container">
+                <Canvas fx:id="OMP_MPO_fretboardCanvas" width="1100" height="250"/>
+            </ScrollPane>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="12" VBox.vgrow="ALWAYS">
+        <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="panel-primary">
+            <Label text="Tablatura Sincronizada" styleClass="label-section"/>
+            <ScrollPane fx:id="OMP_MPO_tablatureScrollPane" fitToHeight="true" VBox.vgrow="ALWAYS" styleClass="canvas-container">
+                <Canvas fx:id="OMP_MPO_tablatureCanvas" width="1400" height="230"/>
+            </ScrollPane>
+        </VBox>
+        <VBox spacing="6" prefWidth="320" styleClass="panel-primary">
+            <Label text="Posiciones de Acordes Detectados" styleClass="label-section"/>
+            <ListView fx:id="OMP_MPO_chordPositionsList" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </HBox>
+</VBox>

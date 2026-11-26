@@ -1,0 +1,95 @@
+.root {
+    -fx-base: #FFFFFF;
+    -fx-background-color: #F2F2F2;
+    -fx-control-inner-background: #FFFFFF;
+    -fx-font-family: "Segoe UI", "Inter", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #111111;
+}
+
+.label {
+    -fx-text-fill: #111111;
+}
+
+.label-secondary, .label-subtitle {
+    -fx-text-fill: #5B5B5B;
+    -fx-font-size: 12px;
+}
+
+.label-title {
+    -fx-text-fill: #111111;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.label-section {
+    -fx-text-fill: #111111;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.label-accent, .label-purple {
+    -fx-text-fill: #111111;
+    -fx-font-weight: bold;
+}
+
+.sidebar, .topbar, .statusbar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D0D0D0;
+}
+
+.sidebar {
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 18 12 18 12;
+}
+
+.topbar {
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 10 20 10 20;
+}
+
+.statusbar {
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 6 18 6 18;
+}
+
+.panel-primary, .panel-secondary {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8;
+    -fx-border-color: #D0D0D0;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 14;
+}
+
+.panel-secondary {
+    -fx-background-color: #F2F2F2;
+}
+
+.scroll-pane {
+    -fx-background: #FFFFFF;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: #F2F2F2;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #888888;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #111111;
+}
+
+.separator *.line {
+    -fx-border-color: #D0D0D0;
+    -fx-border-width: 1 0 0 0;
+}

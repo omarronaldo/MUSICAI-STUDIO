@@ -1,0 +1,29 @@
+INFORME DE VERIFICACIÓN — CÓDIGO FUENTE DE MUSICAI STUDIO (formato v2)
+Fecha: 2026-11-26
+
+1. Eliminación de comentarios en el código del proyecto
+- Respaldo previo: D:\MUSICAI_STUDIO_respaldo_codigo_con_comentarios_2026-11-26.zip (src, scripts y pom.xml originales).
+- Se eliminaron todos los comentarios (//, /* */, /** */, <!-- -->, # y <# #>) de 74 archivos: Java, FXML, CSS, XML y PowerShell.
+  Se modificaron 56 archivos; los demás no tenían comentarios.
+- Solo se conservaron las líneas identificadoras OMP-ID.
+- Comprobación posterior: 0 archivos con comentarios.
+
+2. Identificadores OMP-ID (análisis con el parser del compilador de Java)
+archivos: 59 | clases/records/enums: 81 | métodos/constructores: 594
+identificadores OMP-ID: 678 únicos | repetidos: 0
+sin OMP-ID: 0
+- PowerShell: la función Require de build-installer.ps1 conserva OMP-F-build_installer_Require.
+
+3. Integridad del software después del cambio
+- Compilación Maven: BUILD SUCCESS.
+- Pruebas automatizadas: 19 ejecutadas, 0 fallos (incluye la precisión del reconocimiento de notas).
+- Scripts PowerShell: 0 errores de sintaxis (build-installer.ps1, setup-env.ps1).
+
+4. Documento Codigo_Fuente_MUSICAI_STUDIO.docx / .pdf
+archivos de código: 74 | idénticos al repositorio: 74 | líneas: 9288
+estructura:  idéntica al recorrido del disco
+líneas sospechosas de comentario (no OMP): 100
+RESULTADO: OK
+- Formato: título, estructura del proyecto en diagrama y, por cada carpeta, el nombre de cada archivo con su código.
+  Sin índice ni tablas. Código en bloque oscuro con resaltado de sintaxis y sin revisión ortográfica.
+- Las líneas "sospechosas" del punto anterior son colores hexadecimales de CSS (#FFFFFF), no comentarios.

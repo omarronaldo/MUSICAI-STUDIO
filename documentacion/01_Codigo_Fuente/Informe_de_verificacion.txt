@@ -1,0 +1,42 @@
+INFORME DE VERIFICACIÓN — CÓDIGO FUENTE DE MUSICAI STUDIO (nomenclatura OMP_MPO)
+Fecha: 2026-11-26
+
+1. Prefijo OMP_MPO_ en los identificadores
+- Respaldo previo: D:\MUSICAI_STUDIO_respaldo_antes_OMP_MPO_2026-11-26.zip (src, scripts, pom.xml, README y CHANGELOG).
+- Renombrado hecho con el compilador de Java (javac 21): cada referencia se resolvió a su símbolo, así que solo se renombró
+  lo declarado en el proyecto y no se tocaron nombres de librerías (JavaFX, ONNX, SQLite, etc.).
+- Alcance: clases, records, enums, interfaces, métodos, campos, constantes, parámetros, variables locales,
+  variables de catch, de try-with-resources y de patrón.
+- Archivos Java: 61, renombrados a OMP_MPO_<Nombre>.java (main, test y scripts/build).
+- Tipos con prefijo: 83 | tipos sin prefijo: 0.
+- Identificadores OMP_MPO_ distintos: 1502 | apariciones en el código: 11694.
+- Sin prefijo por requisito técnico, porque Java o JavaFX los invocan por su nombre exacto:
+  main, initialize (FXMLLoader), start y stop (Application), close (AutoCloseable), toString, equals, hashCode y handle.
+  Tampoco llevan prefijo las constantes de los enum (MAJOR, READY, etc.), porque su texto se guarda en SQLite.
+- FXML: fx:controller, fx:id y manejadores onAction="#OMP_MPO_...". Cada manejador tiene su método en el controlador.
+- pom.xml, .vscode/launch.json y build-installer.ps1: clase principal com.musicai.studio.OMP_MPO_Main.
+- PowerShell: la función OMP_MPO_Require y las variables internas llevan prefijo. Los parámetros de línea de
+  comandos (-SkipTests, -AppImageOnly, -SkipExtensions, -DownloadSourceSeparation) y las variables automáticas
+  ($PSScriptRoot, $LASTEXITCODE, $env:...) conservan su nombre.
+
+2. Comentarios
+- Se eliminaron todas las líneas // OMP-ID y # OMP-ID.
+- Comprobación posterior en Java, CSS, FXML, XML y PowerShell: 0 comentarios.
+
+3. Integridad del software después del cambio
+- Compilación Maven: BUILD SUCCESS.
+- Pruebas automatizadas: 21 ejecutadas, 0 fallos.
+- Autodiagnóstico (java -jar target/musicai-studio.jar --selftest): RESULTADO OK
+  (SQLite, FFmpeg, modelo Basic Pitch y transcripción C4 E4 G4 C5 correcta).
+- OMP_MPO_GenerateLogo.java compila por separado.
+- Scripts PowerShell: 0 errores de sintaxis.
+
+4. Documento Codigo_Fuente_MUSICAI_STUDIO_OMP_MPO.docx / .pdf
+archivos de código: 76 | idénticos al repositorio: 76 | líneas: 9227
+estructura: idéntica al recorrido del disco
+líneas sospechosas de comentario: 0
+páginas: 202
+RESULTADO: OK
+- El formato es el mismo de la versión anterior: título, estructura del proyecto y, por cada carpeta,
+  cada archivo con su código en un bloque oscuro con resaltado de sintaxis.
+- La versión anterior (con OMP-ID) está en version_anterior\v3_con_OMP-ID\.

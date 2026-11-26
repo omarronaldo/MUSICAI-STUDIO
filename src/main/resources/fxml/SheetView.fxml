@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.musicai.studio.controller.OMP_MPO_SheetController"
+      spacing="12">
+
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="panel-primary">
+        <Label text="Partituras y Notación Musical" styleClass="label-section"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Cuantización:" styleClass="label-secondary"/>
+        <ComboBox fx:id="OMP_MPO_quantizationCombo" prefWidth="190"/>
+        <Label text="Compás:" styleClass="label-secondary"/>
+        <ComboBox fx:id="OMP_MPO_timeSignatureCombo" prefWidth="90"/>
+        <Button text="Aplicar Cuantización" onAction="#OMP_MPO_onApplyQuantization" styleClass="btn-secondary"/>
+        <Separator orientation="VERTICAL"/>
+        <Button text="Exportar MusicXML" onAction="#OMP_MPO_onExportMusicXml" styleClass="btn-primary"/>
+        <Button text="Exportar PDF" onAction="#OMP_MPO_onExportPdf" styleClass="btn-accent"/>
+    </HBox>
+
+    <HBox spacing="12" styleClass="panel-secondary">
+        <Label fx:id="OMP_MPO_sheetSummaryLabel" text="Armadura: C Mayor | Claves: Sol y Fa | Compás: 4/4" styleClass="label-accent"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Agregar Nota" onAction="#OMP_MPO_onAddNote" styleClass="btn-secondary"/>
+        <Button text="Subir Semitono" onAction="#OMP_MPO_onTransposeUp" styleClass="btn-secondary"/>
+        <Button text="Bajar Semitono" onAction="#OMP_MPO_onTransposeDown" styleClass="btn-secondary"/>
+        <Button text="Eliminar Seleccionada" onAction="#OMP_MPO_onDeleteSelected" styleClass="btn-danger"/>
+    </HBox>
+
+    <ScrollPane VBox.vgrow="ALWAYS" styleClass="canvas-container">
+        <Canvas fx:id="OMP_MPO_sheetCanvas" width="1400" height="620"/>
+    </ScrollPane>
+</VBox>

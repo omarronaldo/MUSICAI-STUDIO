@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.musicai.studio.controller.OMP_MPO_DashboardController"
+            fitToWidth="true"
+            stylesheets="@../css/dashboard.css">
+
+    <VBox spacing="18" style="-fx-padding: 4;">
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="dashboard-hero">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="MUSICAI STUDIO" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #111111;"/>
+                <Label text="Plataforma profesional offline de transcripción polifónica, detección de acordes, separación de pistas y notación musical."
+                       wrapText="true" styleClass="label-subtitle"/>
+                <HBox spacing="10" style="-fx-padding: 8 0 0 0;">
+                    <Button text="+ Nuevo Proyecto" onAction="#OMP_MPO_onNewProject" styleClass="btn-primary"/>
+                    <Button text="Importar Canción" onAction="#OMP_MPO_onImportSong" styleClass="btn-accent"/>
+                    <Button text="Abrir Proyecto" onAction="#OMP_MPO_onOpenProject" styleClass="btn-secondary"/>
+                </HBox>
+            </VBox>
+            <VBox alignment="CENTER_RIGHT" spacing="6">
+                <Label text="MODO OFFLINE ACTIVO" styleClass="badge-offline"/>
+                <Label fx:id="OMP_MPO_heroTuningLabel" text="Afinación: A4 = 440.0 Hz" styleClass="label-secondary"/>
+                <Label fx:id="OMP_MPO_heroEngineLabel" text="ONNX Runtime + TarsosDSP + FFmpeg" styleClass="label-secondary"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="14">
+            <VBox spacing="4" HBox.hgrow="ALWAYS" styleClass="stat-card">
+                <Label text="PROYECTOS GUARDADOS" styleClass="label-secondary"/>
+                <Label fx:id="OMP_MPO_statProjectsCount" text="0" styleClass="stat-value"/>
+                <Label text="Base de datos SQLite local" styleClass="label-secondary"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS" styleClass="stat-card">
+                <Label text="MODELOS IA LOCALES" styleClass="label-secondary"/>
+                <Label fx:id="OMP_MPO_statModelsCount" text="0 / 2" styleClass="stat-value-purple"/>
+                <Label fx:id="OMP_MPO_statModelsDetail" text="Validación SHA-256" styleClass="label-secondary"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS" styleClass="stat-card">
+                <Label text="EXPORTACIONES REALIZADAS" styleClass="label-secondary"/>
+                <Label fx:id="OMP_MPO_statExportsCount" text="0" styleClass="stat-value"/>
+                <Label text="MIDI · MusicXML · PDF · CSV · WAV" styleClass="label-secondary"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS" styleClass="stat-card">
+                <Label text="ENTORNO NATIVO" styleClass="label-secondary"/>
+                <Label fx:id="OMP_MPO_statFfmpegReady" text="Verificando" styleClass="stat-value"/>
+                <Label text="Decodificador WAV/MP3/FLAC/OGG/M4A" styleClass="label-secondary"/>
+            </VBox>
+        </HBox>
+
+        <Label text="Módulos Musicales" styleClass="label-section"/>
+        <HBox spacing="14">
+            <VBox spacing="6" HBox.hgrow="ALWAYS" onMouseClicked="#OMP_MPO_openAnalysisModule" styleClass="module-card">
+                <Label text="Análisis Espectral e IA" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                <Label text="Notas, acordes, tonalidad, BPM, forma de onda y espectrograma." wrapText="true" styleClass="label-secondary"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS" onMouseClicked="#OMP_MPO_openPianoModule" styleClass="module-card">
+                <Label text="Piano y Piano Roll" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                <Label text="Teclado interactivo iluminado y editor polifónico temporal." wrapText="true" styleClass="label-secondary"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS" onMouseClicked="#OMP_MPO_openGuitarModule" styleClass="module-card">
+                <Label text="Guitarra y Tablaturas" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                <Label text="Afinación estándar Mi–Si–Sol–Re–La–Mi, capo ajustable y acordes sincronizados." wrapText="true" styleClass="label-secondary"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS" onMouseClicked="#OMP_MPO_openSheetModule" styleClass="module-card">
+                <Label text="Partituras y Pentagramas" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                <Label text="Clave de sol y fa, armaduras, cuantización y exportación MusicXML/PDF." wrapText="true" styleClass="label-secondary"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="14" VBox.vgrow="ALWAYS">
+            <VBox spacing="10" HBox.hgrow="ALWAYS" prefWidth="600" styleClass="panel-primary">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Proyectos Recientes" styleClass="label-section"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Actualizar" onAction="#OMP_MPO_refreshDashboard" styleClass="btn-secondary"/>
+                    <Button text="Eliminar Seleccionado" onAction="#OMP_MPO_onDeleteSelectedProject" styleClass="btn-danger"/>
+                </HBox>
+                <TableView fx:id="OMP_MPO_recentProjectsTable" prefHeight="260">
+                    <columns>
+                        <TableColumn fx:id="OMP_MPO_colProjectName" text="Proyecto" prefWidth="190"/>
+                        <TableColumn fx:id="OMP_MPO_colProjectFile" text="Archivo de Audio" prefWidth="240"/>
+                        <TableColumn fx:id="OMP_MPO_colProjectUpdated" text="Última modificación" prefWidth="150"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Aún no hay proyectos guardados. Importa una canción para comenzar." styleClass="label-secondary"/>
+                    </placeholder>
+                </TableView>
+                <HBox alignment="CENTER_RIGHT">
+                    <Button text="Abrir Proyecto Seleccionado" onAction="#OMP_MPO_onOpenSelectedProject" styleClass="btn-primary"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="10" prefWidth="420" styleClass="panel-primary">
+                <Label text="Estado de Modelos Locales (Offline)" styleClass="label-section"/>
+                <TableView fx:id="OMP_MPO_modelsStatusTable" prefHeight="260">
+                    <columns>
+                        <TableColumn fx:id="OMP_MPO_colModelName" text="Modelo" prefWidth="155"/>
+                        <TableColumn fx:id="OMP_MPO_colModelTask" text="Tarea" prefWidth="130"/>
+                        <TableColumn fx:id="OMP_MPO_colModelStatus" text="Estado" prefWidth="110"/>
+                    </columns>
+                </TableView>
+                <Button text="Gestionar e Inspeccionar Modelos" onAction="#OMP_MPO_openSettingsModule" maxWidth="Infinity" styleClass="btn-secondary"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

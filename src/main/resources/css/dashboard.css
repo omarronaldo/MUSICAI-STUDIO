@@ -1,0 +1,30 @@
+.dashboard-hero {
+    -fx-background-color: linear-gradient(to right, #FFFFFF, #EAEAEA);
+    -fx-background-radius: 12;
+    -fx-border-color: #D0D0D0;
+    -fx-border-radius: 12;
+    -fx-padding: 22;
+}
+
+.stat-card, .module-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #D0D0D0;
+    -fx-border-radius: 10;
+    -fx-padding: 16;
+}
+
+.stat-value, .stat-value-purple {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.module-card {
+    -fx-cursor: hand;
+}
+
+.module-card:hover {
+    -fx-background-color: #EAEAEA;
+    -fx-border-color: #111111;
+}

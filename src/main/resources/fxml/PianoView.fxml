@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.musicai.studio.controller.OMP_MPO_PianoController"
+      spacing="12">
+
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="panel-primary">
+        <Label text="Módulo de Piano y Piano Roll Polifónico" styleClass="label-section"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="▶ Reproducir Sincronizado" onAction="#OMP_MPO_onPlaySynchronized" styleClass="btn-accent"/>
+        <Button text="⏸ Pausa" onAction="#OMP_MPO_onPausePlayback" styleClass="btn-secondary"/>
+        <Button text="⏹ Detener" onAction="#OMP_MPO_onStop" styleClass="btn-secondary"/>
+        <Separator orientation="VERTICAL"/>
+        <Button text="+ Añadir Nota" onAction="#OMP_MPO_onAddNoteDialog" styleClass="btn-primary"/>
+        <Button text="Octava +" onAction="#OMP_MPO_onShiftOctaveUp" styleClass="btn-secondary"/>
+        <Button text="Octava -" onAction="#OMP_MPO_onShiftOctaveDown" styleClass="btn-secondary"/>
+        <Button text="Eliminar Nota" onAction="#OMP_MPO_onDeleteSelectedNote" styleClass="btn-danger"/>
+        <Label text="Zoom:" styleClass="label-secondary"/>
+        <Slider fx:id="OMP_MPO_zoomSlider" min="40" max="240" value="110" prefWidth="110"/>
+    </HBox>
+
+    <VBox spacing="4" VBox.vgrow="ALWAYS" styleClass="panel-primary">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Piano Roll (clic: seleccionar y escuchar · doble clic en espacio vacío: crear nota · doble clic en una nota: eliminarla)" styleClass="label-secondary"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="OMP_MPO_activePianoNotesLabel" text="Ahora: —  |  Acorde: —" styleClass="label-accent"/>
+        </HBox>
+        <Canvas fx:id="OMP_MPO_timeRulerCanvas" width="1200" height="22"/>
+        <ScrollPane fx:id="OMP_MPO_pianoRollScrollPane" hbarPolicy="NEVER" vbarPolicy="ALWAYS" fitToHeight="false"
+                    VBox.vgrow="ALWAYS" minHeight="160" styleClass="canvas-container">
+            <Canvas fx:id="OMP_MPO_pianoRollCanvas" width="1200" height="1056"/>
+        </ScrollPane>
+        <ScrollBar fx:id="OMP_MPO_timeScrollBar" orientation="HORIZONTAL"/>
+    </VBox>
+
+    <VBox spacing="6" styleClass="panel-primary">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Teclado de 88 teclas (A0 – C8) — haz clic en una tecla para escucharla" styleClass="label-secondary"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="OMP_MPO_lastPressedKeyLabel" text="Última tecla: —" styleClass="label-purple"/>
+        </HBox>
+        <Pane fx:id="OMP_MPO_keyboardHost" prefHeight="120" minHeight="120" maxHeight="120">
+            <Canvas fx:id="OMP_MPO_pianoKeyboardCanvas" width="1200" height="120"/>
+        </Pane>
+    </VBox>
+</VBox>

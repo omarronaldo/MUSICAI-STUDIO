@@ -1,0 +1,65 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Maven: Compile & Package",
+      "type": "shell",
+      "command": ".\\mvnw.cmd",
+      "args": ["clean", "package"],
+      "options": {
+        "env": {
+          "JAVA_HOME": "${workspaceFolder}\\native\\runtime\\jdk-21",
+          "PATH": "${workspaceFolder}\\native\\runtime\\jdk-21\\bin;${env:PATH}"
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$javac"],
+      "detail": "Compila y empaqueta MUSICAI STUDIO con Maven Wrapper"
+    },
+    {
+      "label": "Maven: Run JavaFX App",
+      "type": "shell",
+      "command": ".\\mvnw.cmd",
+      "args": ["javafx:run"],
+      "options": {
+        "env": {
+          "JAVA_HOME": "${workspaceFolder}\\native\\runtime\\jdk-21",
+          "PATH": "${workspaceFolder}\\native\\runtime\\jdk-21\\bin;${env:PATH}"
+        }
+      },
+      "group": "none",
+      "problemMatcher": ["$javac"],
+      "detail": "Ejecuta MUSICAI STUDIO usando javafx-maven-plugin"
+    },
+    {
+      "label": "Maven: Run Tests",
+      "type": "shell",
+      "command": ".\\mvnw.cmd",
+      "args": ["test"],
+      "options": {
+        "env": {
+          "JAVA_HOME": "${workspaceFolder}\\native\\runtime\\jdk-21",
+          "PATH": "${workspaceFolder}\\native\\runtime\\jdk-21\\bin;${env:PATH}"
+        }
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": ["$javac"],
+      "detail": "Ejecuta toda la suite de pruebas JUnit 5"
+    },
+    {
+      "label": "Build Windows Installer (jpackage)",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-ExecutionPolicy", "Bypass", "-File", "scripts/build/build-installer.ps1"],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "Genera MUSICAI_STUDIO_SETUP.exe mediante jpackage"
+    }
+  ]
+}

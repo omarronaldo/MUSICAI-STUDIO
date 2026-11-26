@@ -1,0 +1,39 @@
+{
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-21",
+      "path": "${workspaceFolder}/native/runtime/jdk-21",
+      "default": true
+    }
+  ],
+  "java.jdt.ls.java.home": "${workspaceFolder}/native/runtime/jdk-21",
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.project.sourcePaths": [
+    "src/main/java",
+    "src/test/java"
+  ],
+  "java.project.outputPath": "target/classes",
+  "java.project.referencedLibraries": [],
+  "java.format.enabled": true,
+  "java.saveActions.organizeImports": true,
+  "java.test.config": {
+    "name": "musicai-junit5",
+    "workingDirectory": "${workspaceFolder}"
+  },
+  "maven.executable.path": "${workspaceFolder}/mvnw.cmd",
+  "maven.terminal.useJavaHome": true,
+  "files.encoding": "utf8",
+  "files.associations": {
+    "*.fxml": "xml"
+  },
+  "xml.format.enabled": true,
+  "xml.validation.enabled": true,
+  "editor.formatOnSave": true,
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "files.exclude": {
+    "**/.git": true,
+    "**/target": false
+  }
+}

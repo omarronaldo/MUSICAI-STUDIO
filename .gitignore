@@ -1,0 +1,14 @@
+target/
+.m2/
+data/cache/
+data/logs/
+*.log
+.DS_Store
+Thumbs.db
+dist/
+native/wix/
+native/
+models/
+data/
+~$*
+*.tmp
